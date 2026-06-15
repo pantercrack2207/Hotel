@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Descanso Feliz</title>
+  <link rel="stylesheet" href="css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🏨</span>
+    <span class="brand-name">Descanso <em>Feliz</em></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="pages/habitaciones.html">Habitaciones</a></li>
+    <li><a href="pages/reservar.html">Reservar</a></li>
+    <li><a href="pages/disponibilidad.html">Disponibilidad</a></li>
+    <li><a href="pages/checkin.html">Check-In</a></li>
+    <li><a href="pages/login.html" class="btn-nav">Acceso Staff</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">&#9776;</button>
+</nav>
+
+<!-- ===== HERO ===== -->
+<!--
+  📸 IMAGEN DE FONDO — HERO PRINCIPAL
+  ─────────────────────────────────────────────────
+  Coloca aquí la foto principal del hotel (fachada,
+  lobby o vista panorámica). Pasos:
+    1. Crea la carpeta: img/ (al lado de index.html)
+    2. Guarda tu foto como: img/hero-bg.png
+    3. En main.css busca ".hero {" y agrega:
+         background-image: url('img/hero-bg.png');
+         background-size: cover;
+         background-position: center;
+  Tamaño recomendado: 1920×1080 px mínimo.
+  ─────────────────────────────────────────────────
+-->
+<header class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Bienvenido a</p>
+    <h1 class="hero-title">Hotel Descanso<br/><em>Feliz</em></h1>
+    <p class="hero-sub">Donde cada noche es un sueño hecho realidad</p>
+    <div class="hero-actions">
+      <a href="pages/reservar.html" class="btn-primary">Reservar ahora</a>
+      <a href="pages/disponibilidad.html" class="btn-outline">Ver disponibilidad</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- ===== STATS ===== -->
+<section class="stats-bar">
+  <div class="stat"><span class="stat-num">48</span><span class="stat-label">Habitaciones</span></div>
+  <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Años de servicio</span></div>
+  <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Calificación</span></div>
+  <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Atención</span></div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <!--
+          📸 IMAGEN SECCIÓN "NUESTRA HISTORIA"
+          ─────────────────────────────────────
+          Imagen ubicada en: img/hotel-about.png
+          ─────────────────────────────────────
+        -->
+        <div class="img-placeholder about-img">
+          <img src="img/hotel-about.png" alt="Lobby del Hotel Descanso Feliz"/>
+        </div>
+        <div class="badge-float">
+          <span>Mejor Hotel</span>
+          <strong>2024</strong>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">Nuestra historia</p>
+        <h2 class="section-title">Un refugio de confort<br/>en el corazón de la ciudad</h2>
+        <p>En <strong>Hotel Descanso Feliz</strong> creemos que el descanso es un arte. Desde 2012 hemos recibido a miles de huéspedes con calidez, comodidad y atención personalizada en cada detalle.</p>
+        <p>Nuestras habitaciones están diseñadas para que cada estancia sea una experiencia memorable, combinando elegancia y funcionalidad.</p>
+        <a href="pages/habitaciones.html" class="btn-primary">Ver habitaciones</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROOMS PREVIEW ===== -->
+<section class="rooms-preview section-pad bg-cream">
+  <div class="container">
+    <p class="section-eyebrow center">Alojamiento</p>
+    <h2 class="section-title center">Nuestras Habitaciones</h2>
+    <!--
+      📸 IMÁGENES DE HABITACIONES (vista previa en inicio)
+      Imágenes ubicadas en: img/hab-sencilla.png, img/hab-suite-doble.png, img/hab-presidencial.png
+    -->
+    <div class="rooms-grid">
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="img/hab-sencilla.png" alt="Habitación Sencilla" class="room-photo"/>
+          <span class="room-tag">Disponible</span>
+        </div>
+        <div class="room-info">
+          <h3>Habitación Sencilla</h3>
+          <p>Cómoda y acogedora, perfecta para viajeros individuales.</p>
+          <div class="room-footer">
+            <span class="room-price">$120.000 <small>/noche</small></span>
+            <a href="pages/reservar.html" class="btn-small">Reservar</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-card featured">
+        <div class="room-img-wrap">
+          <img src="img/hab-suite-doble.png" alt="Suite Doble" class="room-photo"/>
+          <span class="room-tag">Popular</span>
+        </div>
+        <div class="room-info">
+          <h3>Suite Doble</h3>
+          <p>Espaciosa y elegante, ideal para parejas o pequeñas familias.</p>
+          <div class="room-footer">
+            <span class="room-price">$210.000 <small>/noche</small></span>
+            <a href="pages/reservar.html" class="btn-small">Reservar</a>
+          </div>
+        </div>
+      </div>
+      <div class="room-card">
+        <div class="room-img-wrap">
+          <img src="img/hab-presidencial.png" alt="Suite Presidencial" class="room-photo"/>
+          <span class="room-tag">Premium</span>
+        </div>
+        <div class="room-info">
+          <h3>Suite Presidencial</h3>
+          <p>El máximo lujo para una experiencia incomparable.</p>
+          <div class="room-footer">
+            <span class="room-price">$380.000 <small>/noche</small></span>
+            <a href="pages/reservar.html" class="btn-small">Reservar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services section-pad">
+  <div class="container">
+    <p class="section-eyebrow center">Lo que ofrecemos</p>
+    <h2 class="section-title center">Servicios Incluidos</h2>
+    <div class="services-grid">
+      <div class="service-item"><span>🍳</span><h4>Desayuno Buffet</h4><p>Incluido en todas las habitaciones</p></div>
+      <div class="service-item"><span>📶</span><h4>WiFi Gratis</h4><p>Alta velocidad en todo el hotel</p></div>
+      <div class="service-item"><span>🅿️</span><h4>Parqueadero</h4><p>Seguro y sin costo adicional</p></div>
+      <div class="service-item"><span>🏊</span><h4>Piscina</h4><p>Disponible todos los días</p></div>
+      <div class="service-item"><span>🧺</span><h4>Lavandería</h4><p>Servicio express disponible</p></div>
+      <div class="service-item"><span>🚗</span><h4>Transfer</h4><p>Transporte al aeropuerto</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>¿Listo para reservar tu estancia?</h2>
+    <p>Asegura tu habitación hoy y vive una experiencia única</p>
+    <a href="pages/reservar.html" class="btn-primary-lg">Hacer una reserva</a>
+  </div>
+</section>
+
+<!-- ===== LOGIN SECTION ===== -->
+<!--
+  SECCIÓN DE LOGIN INTEGRADA EN EL INICIO
+  Permite al staff iniciar sesión sin salir de la página principal.
+  Credenciales demo: admin / 1234  |  recep / hotel
+-->
+<section class="home-login-section">
+  <div class="container">
+    <div class="home-login-grid">
+
+      <!-- Texto informativo a la izquierda -->
+      <div class="home-login-info">
+        <p class="section-eyebrow">Personal del hotel</p>
+        <h2 class="section-title" style="color:var(--white)">Acceso al<br/><em style="color:var(--gold);font-style:italic">Panel Staff</em></h2>
+        <p style="color:rgba(255,255,255,.6);margin-bottom:1.6rem;font-size:1rem;">
+          Gestiona reservas, huéspedes, disponibilidad y check-in desde el panel administrativo del hotel.
+        </p>
+        <ul class="login-features">
+          <li>🛏️ Gestión de habitaciones</li>
+          <li>📋 Control de reservas</li>
+          <li>👤 Registro de huéspedes</li>
+          <li>✅ Check-in / Check-out</li>
+        </ul>
+      </div>
+
+      <!-- Formulario de login a la derecha -->
+      <div class="home-login-card">
+        <div class="home-login-logo">
+          <span>🔐</span>
+          <h3>Iniciar Sesión</h3>
+          <p>Acceso exclusivo para staff autorizado</p>
+        </div>
+
+        <div class="alert" id="homeLoginAlert"></div>
+
+        <div class="form-group">
+          <label for="hl-usuario">Usuario</label>
+          <input type="text" id="hl-usuario" placeholder="Ej: admin" autocomplete="username"/>
+        </div>
+        <div class="form-group">
+          <label for="hl-password">Contraseña</label>
+          <div style="position:relative">
+            <input type="password" id="hl-password" placeholder="••••••••" autocomplete="current-password"/>
+            <!-- Botón para mostrar/ocultar contraseña -->
+            <button type="button" id="hl-toggle-pass" title="Mostrar/ocultar contraseña"
+              style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1rem;color:rgba(255,255,255,.4);padding:0;">
+              👁
+            </button>
+          </div>
+        </div>
+
+        <button class="form-submit" id="hl-btnLogin">Ingresar al sistema</button>
+
+        <p class="login-hint" style="margin-top:14px">
+          Demo: <strong style="color:rgba(255,255,255,.65)">admin</strong> /
+          <strong style="color:rgba(255,255,255,.65)">1234</strong>
+        </p>
+
+        <div style="text-align:center;margin-top:14px">
+          <a href="pages/login.html" style="color:var(--gold);font-size:.82rem;text-decoration:underline;text-underline-offset:3px">
+            Ir a la página de login completa →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">🏨 Descanso Feliz</div>
+      <p>Tu hogar lejos de casa desde 2012.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul>
+        <li><a href="pages/reservar.html">Reservar</a></li>
+        <li><a href="pages/disponibilidad.html">Disponibilidad</a></li>
+        <li><a href="pages/checkin.html">Check-In</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p>📍 Calle 45 #12-30, Bogotá</p>
+      <p>📞 (601) 555-0199</p>
+      <p>✉️ info@descansof.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Hotel Descanso Feliz · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+<!-- ── Script del login integrado en inicio ── -->
+<script>
+  // Credenciales demo (igual que login.html)
+  const HOME_USERS = [
+    { usuario: 'admin', pass: '1234',  rol: 'Administrador' },
+    { usuario: 'recep', pass: 'hotel', rol: 'Recepcionista'  },
+  ];
+
+  const hlAlert  = document.getElementById('homeLoginAlert');
+  const hlBtn    = document.getElementById('hl-btnLogin');
+  const hlToggle = document.getElementById('hl-toggle-pass');
+  const hlPass   = document.getElementById('hl-password');
+
+  // Mostrar / ocultar contraseña
+  hlToggle.addEventListener('click', () => {
+    const esTexto = hlPass.type === 'text';
+    hlPass.type   = esTexto ? 'password' : 'text';
+    hlToggle.textContent = esTexto ? '👁' : '🙈';
+  });
+
+  function homeShowAlert(msg, type) {
+    hlAlert.textContent = msg;
+    hlAlert.className   = `alert alert-${type} show`;
+    if (type !== 'success') setTimeout(() => hlAlert.classList.remove('show'), 4500);
+  }
+
+  hlBtn.addEventListener('click', () => {
+    const u = document.getElementById('hl-usuario').value.trim();
+    const p = document.getElementById('hl-password').value;
+
+    if (!u || !p) {
+      homeShowAlert('Por favor completa usuario y contraseña.', 'error');
+      return;
+    }
+
+    const user = HOME_USERS.find(x => x.usuario === u && x.pass === p);
+    if (user) {
+      homeShowAlert(`✅ Bienvenido/a, ${user.rol}. Redirigiendo...`, 'success');
+      sessionStorage.setItem('hotel_user', JSON.stringify(user));
+      // Redirige al inicio (ya estás en él) o a la página de gestión que prefieras
+      setTimeout(() => window.location.href = 'pages/checkin.html', 1400);
+    } else {
+      homeShowAlert('❌ Usuario o contraseña incorrectos.', 'error');
+      hlPass.value = '';
+    }
+  });
+
+  // Permitir Enter en los campos
+  ['hl-usuario', 'hl-password'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') hlBtn.click();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Habitaciones — Hotel Descanso Feliz</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand"><span class="brand-icon">🏨</span><span class="brand-name">Descanso <em>Feliz</em></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="habitaciones.html" class="active">Habitaciones</a></li>
+    <li><a href="reservar.html">Reservar</a></li>
+    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+    <li><a href="checkin.html">Check-In</a></li>
+    <li><a href="login.html" class="btn-nav">Acceso Staff</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<section class="page-hero">
+  <p class="section-eyebrow">Catálogo</p>
+  <h1>Nuestras <em>Habitaciones</em></h1>
+  <p>Encuentra el alojamiento perfecto para tu estancia</p>
+</section>
+
+<div style="background:var(--cream);padding:60px 0">
+  <div class="container">
+    <div class="rooms-grid" id="roomsGrid" style="margin-top:0"></div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <h2>¿Encontraste tu habitación ideal?</h2>
+    <p>Asegura tu reserva antes de que alguien más lo haga</p>
+    <a href="reservar.html" class="btn-primary-lg">Reservar ahora</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div><div class="footer-brand">🏨 Descanso Feliz</div><p>Tu hogar lejos de casa.</p></div>
+    <div><h4>Navegación</h4><ul><li><a href="reservar.html">Reservar</a></li><li><a href="disponibilidad.html">Disponibilidad</a></li></ul></div>
+    <div><h4>Contacto</h4><p>📍 Calle 45 #12-30, Bogotá</p><p>📞 (601) 555-0199</p></div>
+  </div>
+  <div class="footer-bottom"><p>© 2024 Hotel Descanso Feliz</p></div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+const icons = { Sencilla:'🛏️', Doble:'🛏️🛏️', 'Suite Doble':'🌟', Triple:'👨‍👩‍👦', 'Suite Premium':'👑', 'Suite Presidencial':'🏆' };
+const descriptions = {
+  Sencilla: 'Cómoda y acogedora, perfecta para viajeros individuales. Cama individual, baño privado y TV.',
+  Doble: 'Ideal para parejas, con cama doble, minibar y vista al jardín.',
+  'Suite Doble': 'Espaciosa suite con sala de estar, cama queen y amenidades de lujo.',
+  Triple: 'Perfecta para grupos pequeños con tres camas individuales.',
+  'Suite Premium': 'Experiencia premium con jacuzzi, sala y vista panorámica.',
+  'Suite Presidencial': 'El máximo lujo: suite de dos pisos, terraza privada y mayordomo.',
+};
+// Fotos reales disponibles por tipo de habitación
+const photos = {
+  Sencilla: '../img/hab-sencilla.png',
+  'Suite Doble': '../img/hab-suite-doble.png',
+  'Suite Presidencial': '../img/hab-presidencial.png',
+};
+
+const grid = document.getElementById('roomsGrid');
+const habs = HotelStore.get('habitaciones');
+
+grid.innerHTML = habs.map(h => `
+  <div class="room-card${h.tipo.includes('Suite') ? ' featured' : ''}">
+    <div class="room-img-wrap">
+      ${photos[h.tipo]
+        ? `<img src="${photos[h.tipo]}" alt="${h.tipo}" class="room-photo-lg"/>`
+        : `<div class="img-placeholder" style="min-height:220px"><span>${icons[h.tipo] || '🛏️'} ${h.tipo}</span></div>`
+      }
+      <span class="room-tag ${h.estado}">${h.estado.charAt(0).toUpperCase()+h.estado.slice(1)}</span>
+    </div>
+    <div class="room-info">
+      <h3>Habitación ${h.id} — ${h.tipo}</h3>
+      <p>${descriptions[h.tipo] || 'Habitación confortable con todos los servicios.'}</p>
+      <ul style="font-size:.82rem;color:var(--text-light);margin-bottom:1rem;line-height:1.9">
+        <li>👥 Capacidad: ${h.capacidad} persona(s)</li>
+        <li>🏢 Piso ${h.piso}</li>
+        <li>📶 WiFi · 🍳 Desayuno · 🅿️ Parking</li>
+      </ul>
+      <div class="room-footer">
+        <span class="room-price">$${h.precio.toLocaleString('es-CO')} <small>/noche</small></span>
+        ${h.estado==='libre'
+          ? `<a href="reservar.html" class="btn-small">Reservar</a>`
+          : `<span style="font-size:.8rem;color:#c62828;font-weight:700">No disponible</span>`
+        }
+      </div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>

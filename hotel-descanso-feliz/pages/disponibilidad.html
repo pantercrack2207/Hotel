@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Disponibilidad — Hotel Descanso Feliz</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand"><span class="brand-icon">🏨</span><span class="brand-name">Descanso <em>Feliz</em></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="habitaciones.html">Habitaciones</a></li>
+    <li><a href="reservar.html">Reservar</a></li>
+    <li><a href="disponibilidad.html" class="active">Disponibilidad</a></li>
+    <li><a href="checkin.html">Check-In</a></li>
+    <li><a href="login.html" class="btn-nav">Acceso Staff</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<section class="page-hero">
+  <p class="section-eyebrow">Consulta</p>
+  <h1>Disponibilidad de <em>Habitaciones</em></h1>
+  <p>Estado en tiempo real de todas las habitaciones del hotel</p>
+</section>
+
+<div style="background:var(--cream);padding:60px 0">
+  <div class="container">
+
+    <!-- FILTROS -->
+    <div style="background:var(--white);border-radius:10px;padding:24px 28px;margin-bottom:32px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;">
+      <div style="flex:1;min-width:160px">
+        <label style="display:block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">Filtrar por tipo</label>
+        <select id="filtroTipo" style="width:100%;padding:10px 12px;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;font-family:'Lato',sans-serif;font-size:.9rem;">
+          <option value="">Todos</option>
+          <option value="Sencilla">Sencilla</option>
+          <option value="Doble">Doble</option>
+          <option value="Suite Doble">Suite Doble</option>
+          <option value="Triple">Triple</option>
+          <option value="Suite Premium">Suite Premium</option>
+          <option value="Suite Presidencial">Suite Presidencial</option>
+        </select>
+      </div>
+      <div style="flex:1;min-width:160px">
+        <label style="display:block;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px">Filtrar por estado</label>
+        <select id="filtroEstado" style="width:100%;padding:10px 12px;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;font-family:'Lato',sans-serif;font-size:.9rem;">
+          <option value="">Todos</option>
+          <option value="libre">Libre</option>
+          <option value="ocupada">Ocupada</option>
+          <option value="reservada">Reservada</option>
+        </select>
+      </div>
+      <button onclick="renderTabla()" class="btn-primary" style="height:42px;padding:0 28px">Consultar</button>
+    </div>
+
+    <!-- SUMMARY PILLS -->
+    <div id="summaryPills" style="display:flex;gap:12px;margin-bottom:28px;flex-wrap:wrap;"></div>
+
+    <!-- TABLA -->
+    <div style="background:var(--white);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);">
+      <div style="overflow-x:auto">
+        <table class="avail-table" id="tablaHabs">
+          <thead>
+            <tr>
+              <th>Habitación</th>
+              <th>Tipo</th>
+              <th>Piso</th>
+              <th>Capacidad</th>
+              <th>Precio / noche</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="tablaTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <p style="margin-top:14px;font-size:.82rem;color:var(--text-light)">
+      Última actualización: <span id="lastUpdate"></span>
+    </p>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+function renderTabla() {
+  const tipo   = document.getElementById('filtroTipo').value;
+  const estado = document.getElementById('filtroEstado').value;
+  let habs     = HotelStore.get('habitaciones');
+
+  if (tipo)   habs = habs.filter(h => h.tipo === tipo);
+  if (estado) habs = habs.filter(h => h.estado === estado);
+
+  // Summary pills
+  const allHabs = HotelStore.get('habitaciones');
+  const libres    = allHabs.filter(h=>h.estado==='libre').length;
+  const ocupadas  = allHabs.filter(h=>h.estado==='ocupada').length;
+  const reservadas= allHabs.filter(h=>h.estado==='reservada').length;
+  document.getElementById('summaryPills').innerHTML = `
+    <div style="background:#e8f5e9;color:#2e7d32;border-radius:6px;padding:8px 18px;font-size:.87rem;font-weight:700">🟢 Libres: ${libres}</div>
+    <div style="background:#fdecea;color:#c62828;border-radius:6px;padding:8px 18px;font-size:.87rem;font-weight:700">🔴 Ocupadas: ${ocupadas}</div>
+    <div style="background:#fff8e1;color:#f57f17;border-radius:6px;padding:8px 18px;font-size:.87rem;font-weight:700">🟡 Reservadas: ${reservadas}</div>
+    <div style="background:var(--cream);color:var(--text);border-radius:6px;padding:8px 18px;font-size:.87rem;font-weight:700">Total: ${allHabs.length}</div>
+  `;
+
+  const tbody = document.getElementById('tablaTbody');
+  if (!habs.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--text-light)">No se encontraron habitaciones con los filtros aplicados.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = habs.map(h => `
+    <tr>
+      <td><strong>Hab. ${h.id}</strong></td>
+      <td>${h.tipo}</td>
+      <td>Piso ${h.piso}</td>
+      <td>${h.capacidad} persona(s)</td>
+      <td style="font-weight:700">$${h.precio.toLocaleString('es-CO')}</td>
+      <td><span class="badge-disp ${h.estado}">${h.estado.charAt(0).toUpperCase()+h.estado.slice(1)}</span></td>
+      <td>
+        ${h.estado==='libre'
+          ? `<a href="reservar.html" class="btn-small">Reservar</a>`
+          : `<span style="font-size:.8rem;color:var(--text-light)">No disponible</span>`
+        }
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('lastUpdate').textContent = new Date().toLocaleString('es-CO');
+}
+
+renderTabla();
+</script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrar Huésped — Hotel Descanso Feliz</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">🏨</span>
+    <span class="brand-name">Descanso <em>Feliz</em></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="habitaciones.html">Habitaciones</a></li>
+    <li><a href="reservar.html">Reservar</a></li>
+    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+    <li><a href="checkin.html">Check-In</a></li>
+    <li><a href="login.html" class="btn-nav">Acceso Staff</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <p class="section-eyebrow">Formulario</p>
+  <h1>Registrar <em>Huésped</em></h1>
+  <p>Ingresa los datos del huésped para su registro en el sistema</p>
+</section>
+
+<!-- FORM -->
+<div class="form-page" style="background:var(--cream);padding-top:0">
+  <div class="form-container">
+    <div class="form-card">
+      <div class="alert" id="formAlert"></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombres">Nombres *</label>
+          <input type="text" id="nombres" placeholder="Ej: Laura Valentina"/>
+        </div>
+        <div class="form-group">
+          <label for="apellidos">Apellidos *</label>
+          <input type="text" id="apellidos" placeholder="Ej: Torres Ospina"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tipo_doc">Tipo de documento *</label>
+          <select id="tipo_doc">
+            <option value="">-- Selecciona --</option>
+            <option value="CC">Cédula de Ciudadanía</option>
+            <option value="CE">Cédula de Extranjería</option>
+            <option value="PA">Pasaporte</option>
+            <option value="TI">Tarjeta de Identidad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="num_doc">Número de documento *</label>
+          <input type="text" id="num_doc" placeholder="Ej: 1023456789"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" placeholder="correo@ejemplo.com"/>
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono *</label>
+          <input type="tel" id="telefono" placeholder="3XX XXX XXXX"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ciudad_origen">Ciudad de origen</label>
+          <input type="text" id="ciudad_origen" placeholder="Ej: Medellín"/>
+        </div>
+        <div class="form-group">
+          <label for="nacionalidad">Nacionalidad</label>
+          <input type="text" id="nacionalidad" placeholder="Ej: Colombiana"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="observaciones">Observaciones</label>
+        <textarea id="observaciones" placeholder="Alergias, requerimientos especiales, etc."></textarea>
+      </div>
+
+      <button class="form-submit" id="btnRegistrar">Registrar Huésped</button>
+    </div>
+
+    <!-- Lista de huéspedes registrados -->
+    <div style="margin-top:40px">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--dark);margin-bottom:16px;">
+        Huéspedes Registrados <span id="countBadge" style="background:var(--gold);color:var(--dark);font-size:.75rem;padding:2px 10px;border-radius:20px;margin-left:8px;"></span>
+      </h3>
+      <div id="guestList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+const alert  = document.getElementById('formAlert');
+const list   = document.getElementById('guestList');
+const count  = document.getElementById('countBadge');
+
+function showAlert(msg, type) {
+  alert.textContent = msg;
+  alert.className   = `alert alert-${type} show`;
+  setTimeout(() => alert.classList.remove('show'), 4000);
+}
+
+function renderGuests() {
+  const guests = HotelStore.get('huespedes');
+  count.textContent = guests.length;
+  if (!guests.length) {
+    list.innerHTML = '<p style="color:var(--text-light);font-size:.9rem">No hay huéspedes registrados aún.</p>';
+    return;
+  }
+  list.innerHTML = `
+    <table class="avail-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nombre</th>
+          <th>Documento</th>
+          <th>Email</th>
+          <th>Teléfono</th>
+          <th>Registro</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${guests.slice().reverse().map((g, i) => `
+          <tr>
+            <td>${guests.length - i}</td>
+            <td><strong>${g.nombres} ${g.apellidos}</strong></td>
+            <td>${g.tipo_doc} ${g.num_doc}</td>
+            <td>${g.email}</td>
+            <td>${g.telefono}</td>
+            <td>${g.fecha}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+document.getElementById('btnRegistrar').addEventListener('click', () => {
+  const campos = ['nombres','apellidos','tipo_doc','num_doc','email','telefono'];
+  const data = {};
+  for (const id of campos) {
+    const val = document.getElementById(id).value.trim();
+    if (!val) { showAlert(`El campo "${id.replace('_',' ')}" es obligatorio.`, 'error'); return; }
+    data[id] = val;
+  }
+  data.ciudad_origen  = document.getElementById('ciudad_origen').value.trim();
+  data.nacionalidad   = document.getElementById('nacionalidad').value.trim();
+  data.observaciones  = document.getElementById('observaciones').value.trim();
+  data.fecha          = new Date().toLocaleDateString('es-CO');
+  data.id             = 'G' + Date.now();
+
+  HotelStore.push('huespedes', data);
+  showAlert(`✅ Huésped ${data.nombres} ${data.apellidos} registrado exitosamente.`, 'success');
+
+  // Reset
+  ['nombres','apellidos','tipo_doc','num_doc','email','telefono','ciudad_origen','nacionalidad','observaciones']
+    .forEach(id => document.getElementById(id).value = '');
+
+  renderGuests();
+});
+
+renderGuests();
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check-In — Hotel Descanso Feliz</title>
+  <link rel="stylesheet" href="../css/main.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-brand"><span class="brand-icon">🏨</span><span class="brand-name">Descanso <em>Feliz</em></span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="habitaciones.html">Habitaciones</a></li>
+    <li><a href="reservar.html">Reservar</a></li>
+    <li><a href="disponibilidad.html">Disponibilidad</a></li>
+    <li><a href="checkin.html" class="active">Check-In</a></li>
+    <li><a href="login.html" class="btn-nav">Acceso Staff</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger">&#9776;</button>
+</nav>
+
+<section class="page-hero">
+  <p class="section-eyebrow">Recepción</p>
+  <h1>Gestión de <em>Check-In</em></h1>
+  <p>Procesa la llegada de huéspedes con reservas confirmadas</p>
+</section>
+
+<div style="background:var(--cream);padding:60px 0">
+  <div class="container" style="max-width:960px">
+
+    <!-- SEARCH -->
+    <div style="background:var(--white);border-radius:10px;padding:28px 32px;box-shadow:var(--shadow);margin-bottom:32px;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:16px;">🔍 Buscar Reserva</h3>
+      <div class="checkin-search">
+        <input type="text" id="searchInput" placeholder="Nombre del huésped, ID de reserva o documento..."/>
+        <button id="btnBuscar">Buscar</button>
+      </div>
+      <div id="searchResult"></div>
+    </div>
+
+    <!-- ALERT -->
+    <div class="alert" id="checkinAlert"></div>
+
+    <!-- PENDING CHECKINS -->
+    <div style="background:var(--white);border-radius:10px;padding:28px 32px;box-shadow:var(--shadow);margin-bottom:28px;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px;">
+        📋 Reservas Pendientes de Check-In
+        <span id="pendCnt" style="background:#fff8e1;color:#f57f17;font-size:.75rem;padding:2px 10px;border-radius:20px;margin-left:8px;"></span>
+      </h3>
+      <div id="pendList"></div>
+    </div>
+
+    <!-- COMPLETED CHECKINS -->
+    <div style="background:var(--white);border-radius:10px;padding:28px 32px;box-shadow:var(--shadow);">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px;">
+        ✅ Check-Ins Realizados
+        <span id="doneCnt" style="background:#e8f5e9;color:#2e7d32;font-size:.75rem;padding:2px 10px;border-radius:20px;margin-left:8px;"></span>
+      </h3>
+      <div id="doneList"></div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+const alertEl = document.getElementById('checkinAlert');
+
+function showAlert(msg, type) {
+  alertEl.textContent = msg;
+  alertEl.className = `alert alert-${type} show`;
+  setTimeout(() => alertEl.classList.remove('show'), 5000);
+}
+
+function doCheckin(reservaId) {
+  const reservas = HotelStore.get('reservas');
+  const r = reservas.find(x => x.id === reservaId);
+  if (!r) return;
+
+  r.estado     = 'Check-In realizado';
+  r.checkin_at = new Date().toLocaleString('es-CO');
+  HotelStore.set('reservas', reservas);
+
+  // Marcar habitación como ocupada
+  const habs = HotelStore.get('habitaciones');
+  const hab  = habs.find(h => h.id === r.habitacion);
+  if (hab) { hab.estado = 'ocupada'; HotelStore.set('habitaciones', habs); }
+
+  showAlert(`✅ Check-In registrado para ${r.nombre} en habitación ${r.habitacion}.`, 'success');
+  render();
+}
+
+function doCheckout(reservaId) {
+  const reservas = HotelStore.get('reservas');
+  const r = reservas.find(x => x.id === reservaId);
+  if (!r) return;
+
+  r.estado      = 'Check-Out realizado';
+  r.checkout_at = new Date().toLocaleString('es-CO');
+  HotelStore.set('reservas', reservas);
+
+  const habs = HotelStore.get('habitaciones');
+  const hab  = habs.find(h => h.id === r.habitacion);
+  if (hab) { hab.estado = 'libre'; HotelStore.set('habitaciones', habs); }
+
+  showAlert(`🏁 Check-Out registrado para ${r.nombre}. Habitación ${r.habitacion} disponible.`, 'info');
+  render();
+}
+
+function reservaCard(r, showCheckin = true) {
+  return `
+    <div style="border:1px solid rgba(0,0,0,.09);border-radius:8px;padding:18px 20px;margin-bottom:12px;background:var(--cream);">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px">
+        <div>
+          <strong style="font-size:1rem">${r.nombre}</strong>
+          <span style="background:var(--dark2);color:var(--gold);font-size:.7rem;padding:2px 8px;border-radius:12px;margin-left:8px">${r.id}</span>
+          <div style="font-size:.85rem;color:var(--text-light);margin-top:4px">
+            📄 ${r.doc} &nbsp;|&nbsp; 📞 ${r.tel} &nbsp;|&nbsp; ✉️ ${r.email}
+          </div>
+          <div style="font-size:.85rem;margin-top:4px">
+            🛏️ Habitación <strong>${r.habitacion}</strong> &nbsp;|&nbsp;
+            📅 ${r.fecha_entrada} → ${r.fecha_salida} &nbsp;|&nbsp;
+            💰 <strong style="color:var(--gold)">$${r.total.toLocaleString('es-CO')}</strong>
+          </div>
+          ${r.checkin_at ? `<div style="font-size:.78rem;color:#2e7d32;margin-top:4px">✅ Check-In: ${r.checkin_at}</div>` : ''}
+          ${r.checkout_at ? `<div style="font-size:.78rem;color:#1565c0;margin-top:2px">🏁 Check-Out: ${r.checkout_at}</div>` : ''}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${showCheckin
+            ? `<button onclick="doCheckin('${r.id}')" class="btn-primary" style="font-size:.82rem;padding:8px 18px">✅ Check-In</button>`
+            : r.estado === 'Check-In realizado'
+              ? `<button onclick="doCheckout('${r.id}')" class="btn-outline" style="font-size:.82rem;padding:8px 18px;color:var(--dark);border-color:var(--dark)">🏁 Check-Out</button>`
+              : ''
+          }
+        </div>
+      </div>
+    </div>`;
+}
+
+function render() {
+  const reservas   = HotelStore.get('reservas');
+  const pendientes = reservas.filter(r => r.estado === 'Confirmada');
+  const hechos     = reservas.filter(r => r.estado === 'Check-In realizado' || r.estado === 'Check-Out realizado');
+
+  document.getElementById('pendCnt').textContent = pendientes.length;
+  document.getElementById('doneCnt').textContent = hechos.length;
+
+  const pendList = document.getElementById('pendList');
+  pendList.innerHTML = pendientes.length
+    ? pendientes.map(r => reservaCard(r, true)).join('')
+    : '<p style="color:var(--text-light);font-size:.9rem">No hay reservas pendientes de check-in.</p>';
+
+  const doneList = document.getElementById('doneList');
+  doneList.innerHTML = hechos.length
+    ? hechos.slice().reverse().map(r => reservaCard(r, false)).join('')
+    : '<p style="color:var(--text-light);font-size:.9rem">Aún no se han realizado check-ins.</p>';
+}
+
+// SEARCH
+document.getElementById('btnBuscar').addEventListener('click', () => {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const box = document.getElementById('searchResult');
+  if (!q) { box.innerHTML = ''; return; }
+
+  const reservas = HotelStore.get('reservas');
+  const found    = reservas.filter(r =>
+    r.nombre.toLowerCase().includes(q) ||
+    r.id.toLowerCase().includes(q) ||
+    r.doc.toLowerCase().includes(q)
+  );
+
+  if (!found.length) {
+    box.innerHTML = '<p style="color:#c62828;margin-top:12px;font-size:.9rem">No se encontraron reservas con ese criterio.</p>';
+    return;
+  }
+  box.innerHTML = `<div style="margin-top:16px"><strong style="font-size:.85rem;color:var(--text-light)">${found.length} resultado(s):</strong></div>` +
+    found.map(r => reservaCard(r, r.estado==='Confirmada')).join('');
+});
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('btnBuscar').click();
+});
+
+render();
+</script>
+</body>
+</html>
